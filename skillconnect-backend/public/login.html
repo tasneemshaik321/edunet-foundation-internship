@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - SkillConnect</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <header>
+    <h1>SkillConnect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="join.html">Signup</a>
+      <a href="details.html">Details</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+    <p id="error" style="color:red; display:none;"></p>
+  </div>
+
+  <footer>
+    &copy; 2025 SkillConnect | Empowering Rural India
+  </footer>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await fetch("http://localhost:5000/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          localStorage.setItem("isLoggedIn", "true"); // save login state
+          localStorage.setItem("user", JSON.stringify(data.user)); // ✅ save user details
+          alert("Login successful!");
+          window.location.href = "details.html"; // redirect
+        } else {
+          document.getElementById("error").innerText = data.message || "Invalid email or password!";
+          document.getElementById("error").style.display = "block";
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById("error").innerText = "Something went wrong. Try again!";
+        document.getElementById("error").style.display = "block";
+      }
+    });
+    
+
+  </script>
+</body>
+</html>

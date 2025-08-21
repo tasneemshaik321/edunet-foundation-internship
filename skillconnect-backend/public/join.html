@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Join SkillConnect</title>
+  <link rel="stylesheet" href="join.css">
+</head>
+<body>
+
+  <header>
+    <h1>SkillConnect</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="about.html">About</a>
+      <a href="join.html">Signup</a>
+      <a href="details.html">Details</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <h2>Become a part of our growing artisan community</h2>
+    <form id="joinForm">
+      <input type="text" name="name" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email Address" required />
+      <input type="password" name="password" placeholder="Create Password" required />
+      <input type="text" name="location" placeholder="Location / Village" required />
+      <textarea name="skills" rows="4" placeholder="Tell us about your skills..." required></textarea>
+      <button type="submit">Signup</button>
+    </form>
+    <a href="login.html" class="login-link">Already have an account?(login)</a>
+  </div>
+
+  <script>
+    document.getElementById("joinForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const formData = {
+        name: this.name.value,
+        email: this.email.value,
+        password: this.password.value,
+        location: this.location.value,
+        skills: this.skills.value,
+      };
+
+      const res = await fetch("http://localhost:5000/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+      alert(data.message || data.error);
+
+      if (res.ok) {
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+
+</body>
+</html>

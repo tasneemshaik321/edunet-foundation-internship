@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background-color: #f3e9d2;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #5a3e2b;
+    }
+    table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #5a3e2b;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      color: #ffd9b3;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #8e6e53;
+      color: white;
+    }
+    button {
+      padding: 6px 10px;
+      background-color: #8e6e53;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #5a3e2b;
+    }
+    .total {
+      text-align: center;
+      margin: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #5a3e2b;
+    }
+    .checkout-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .checkout-container button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #8e6e53;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .checkout-container button:hover {
+      background-color: #5a3e2b;
+    }
+  </style>
+</head>
+<body>
+    <header>
+    <h1>SkillConnect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="join.html">Signup</a>
+      <a href="details.html">Details</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart 🛒</a>
+    </nav>
+  </header>
+  <h1>Your Cart</h1>
+  <table id="cartTable">
+    <thead>
+      <tr>
+        <th>Artisan</th>
+        <th>Craft</th>
+        <th>Cost</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="total" id="totalCost">Total: ₹0</div>
+
+  <div class="checkout-container">
+    <button onclick="checkout()">Checkout</button>
+  </div>
+
+  <script>
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let tableBody = document.querySelector("#cartTable tbody");
+      let totalCost = 0;
+      tableBody.innerHTML = "";
+
+      cart.forEach((item, index) => {
+        totalCost += item.cost;
+        let row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.craft}</td>
+          <td>₹${item.cost}</td>
+          <td><button onclick="removeItem(${index})">Remove</button></td>
+        `;
+        tableBody.appendChild(row);
+      });
+
+      document.getElementById("totalCost").innerText = "Total: ₹" + totalCost;
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    function checkout() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      if (cart.length === 0) {
+        alert("Your cart is empty. Add some items first!");
+        return;
+      }
+      // For now: Just clear cart and show success message
+      localStorage.removeItem('cart');
+      alert("Checkout successful! (Integrate backend payment here)");
+      loadCart();
+    }
+
+    window.onload = loadCart;
+  </script>
+</body>
+</html>

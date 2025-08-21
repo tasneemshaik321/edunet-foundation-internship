@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artisan Dashboard</title>
+
+  <script>
+    // ✅ Check login before rendering
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      alert("Please login first!");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f3e9d2;
+      color: #333;
+    }
+
+    header {
+      background-color: #8e6e53;
+      padding: 1.5rem 2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      color: #ffd9b3;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 2rem 0;
+      color: #5a3e2b;
+    }
+
+    .scroll-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 1rem 2rem;
+      scroll-behavior: smooth;
+    }
+
+    .card {
+      flex: 0 0 auto;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card-content h3 {
+      margin: 10px 0 5px;
+      color: #5a3e2b;
+    }
+
+    .card-content p {
+      margin: 4px 0;
+      color: #333;
+    }
+
+    .card-content button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background-color: #8e6e53;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+
+    .card-content button:hover {
+      background-color: #5a3e2b;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SkillConnect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="join.html">Signup</a>
+      <a href="details.html">Details</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart 🛒</a>
+      <span id="userGreeting"></span>
+    <a href="#" onclick="logout()">Logout</a>
+    </nav>
+  </header>
+  <h1>Artisan Details</h1>
+
+  <div class="scroll-container">
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/91uYb1j0sgL._UY1000_.jpg" alt="Handloom Saree">
+      <div class="card-content">
+        <h3>Manjula Devi</h3>
+        <p>Age: 38</p>
+        <p>Email: manjula@example.com</p>
+        <p>Craft: Jute Clutch</p>
+        <p>Cost: ₹2,500</p>
+        <button onclick="addToCart('Manjula Devi','Jute Clutch',2500)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://www.giftdubaionline.com/image/cachewebp/catalog/001products/016/007/fresh-flowers-hand-bouquet-600x600.webp" alt="flower bouquet">
+      <div class="card-content">
+        <h3>Kavitha Rao</h3>
+        <p>Age: 42</p>
+        <p>Email: kavitha@example.com</p>
+        <p>Craft: Flower Bouquet</p>
+        <p>Cost: ₹1,200</p>
+        <button onclick="addToCart('Kavitha Rao','Flower Bouquet',1200)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn.pixabay.com/photo/2020/03/13/04/06/handmade-4926873_640.jpg" alt="Bamboo Basket">
+      <div class="card-content">
+        <h3>Ramesh Kumar</h3>
+        <p>Age: 45</p>
+        <p>Email: ramesh@example.com</p>
+        <p>Craft: Bamboo Basket</p>
+        <p>Cost: ₹800</p>
+        <button onclick="addToCart('Ramesh Kumar','Bamboo Basket',800)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/81+x47ThakL._UF1000,1000_QL80_.jpg" alt="Terracotta Horse">
+      <div class="card-content">
+        <h3>Savita Bai</h3>
+        <p>Age: 36</p>
+        <p>Email: savita@example.com</p>
+        <p>Craft: Terracotta Figurine</p>
+        <p>Cost: ₹1,800</p>
+        <button onclick="addToCart('Savita Bai','Terracotta Figurine',1800)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://media.wallmantra.store/product/other/wallmantra-beautiful-madhubani-painting-canvas-print-stretched-on-wood-bars-61-x-41cm-with-floating-frame-1838-large.webp" alt="Madhubani Painting">
+      <div class="card-content">
+        <h3>Anita Sharma</h3>
+        <p>Age: 29</p>
+        <p>Email: anita@example.com</p>
+        <p>Craft: Madhubani Painting</p>
+        <p>Cost: ₹3,200</p>
+        <button onclick="addToCart('Anita Sharma','Madhubani Painting',3200)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.etsystatic.com/26971187/r/il/649235/5505142173/il_570xN.5505142173_l2sm.jpg" alt="Jute Bags">
+      <div class="card-content">
+        <h3>Geetha Rani</h3>
+        <p>Age: 40</p>
+        <p>Email: geetha@example.com</p>
+        <p>Craft: Eco-friendly Jute Bags</p>
+        <p>Cost: ₹600</p>
+        <button onclick="addToCart('Geetha Rani','Eco-friendly Jute Bags',600)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://media.licdn.com/dms/image/C5112AQGOCFn1Y64-cg/article-cover_image-shrink_600_2000/0/1579883488802?e=2147483647&v=beta&t=nAp28jUcSPiaAXD3Xlg4B7cmX0u3pziXaATn19ishyQ" alt="Phulkari Dupatta">
+      <div class="card-content">
+        <h3>Rekha Verma</h3>
+        <p>Age: 33</p>
+        <p>Email: rekha@example.com</p>
+        <p>Craft: Phulkari Dupatta</p>
+        <p>Cost: ₹2,200</p>
+        <button onclick="addToCart('Rekha Verma','Phulkari Dupatta',2200)">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function addToCart(name, craft, cost) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, craft, cost });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${craft} by ${name} added to cart!`);
+    }
+  </script>
+  
+
+
+</body>
+</html>
